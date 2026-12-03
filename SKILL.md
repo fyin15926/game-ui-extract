@@ -5,6 +5,8 @@ description: Use when the user asks to extract, cut out, slice, or remove the ba
 
 # 游戏 UI 原图提取
 
+版本 v1.0.0
+
 用户偏好：以后抠 UI 默认使用本技能。交付物来自指定原图的像素，保留原始像素尺寸、比例、文字、纹理、描边与可提取的阴影。以 rembg-ops 的原像素蒙版方法为基础，专门处理游戏界面切图；来源及差异见 [references/methods.md](references/methods.md)。
 
 ## 固定规则

@@ -1,6 +1,6 @@
 ---
 name: game-ui-extract
-description: Use when the user asks to extract, cut out, slice, or remove the background of existing game UI from a screenshot, approved mockup, or generated interface image; 游戏UI抠图、原图提取、按钮切图、界面拆图、保留原图尺寸和细节、不要重新生成。Also applies to follow-up UI extraction requests without an explicit skill name. Not for creating new UI designs.
+description: Use when the user asks to extract, cut out, slice, or remove the background of existing game UI from a screenshot, approved mockup, or generated interface image, or troubleshoot seams, halos, or blurred outlines after compositing the extracted layers. 游戏 UI 抠图、按钮切图、画风拆件及进游戏后的叠层问题。Not for creating new UI designs.
 ---
 
 # 游戏 UI 原图提取
@@ -35,6 +35,8 @@ description: Use when the user asks to extract, cut out, slice, or remove the ba
    `<skill-dir>` 是本 SKILL.md 所在目录。蒙版必须与裁片同尺寸，L/1 模式，白留黑去；尺寸不符不能自动缩放。先准备裁片可用 `--method crop` 输出到另一个新目录。纯色底示例参数：`--method colorkey --background 255 0 255 --tolerance 0`。没有指定背景不可猜测。
 4. 检查 `review.png`：原裁片、棋盘格、黑底、白底四列，素材均 1:1。查看原生尺寸、必要的放大细节，以及实际游戏显示尺寸。核对文字、浅色高光、细描边、内部镂空、阴影及边缘残色。
 5. 检查 `manifest.json` 中尺寸、坐标、源图指纹、`rgb_changed_pixels=0`；将 `position-overlay.png` 按原位置对齐。`placement-check.png` 只是叠在原截图上的定位检查，会重复合成半透明边缘，**不能证明背景已抠干净**。通过视觉检查后，在 manifest 的 `visual_review` 写入真实结论和发现的问题，不能只凭像素检查标记通过。
+6. 当裁片会在游戏里与其他图层组合时，用实际导出的资源复查。先单独看底图，找原控件残影、补图方块和断开的色块边缘，再把裁片放回实际场景。对同一组重叠素材检查静止、运动以及常用和较短的屏幕比例，沿裁片外围和内部拼接线放大看。锁标这类紧挨其他物件的裁片，另看放大后的浅底和深底，确认蒙版没有带入相邻物件。将问题记录到相应素材和状态。
+7. 主体单看清楚、叠上半透明前景后才发糊时，在同一画面临时隐藏可疑层，确认是哪层遮住描边。按 [半透明叠层排查](references/methods.md#半透明叠层排查) 局部修正对应的运行贴图蒙版，再复核完整画面。
 
 ## 交付与接入
 
